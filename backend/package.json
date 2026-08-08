@@ -1,0 +1,26 @@
+{
+  "name": "indiamart-automation-crm-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run free-port && nodemon --signal SIGTERM src/server.js",
+    "free-port": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/free-port-5000.ps1",
+    "dev:fresh": "npm run dev",
+    "start": "node src/server.js",
+    "webhook:proxy": "node scripts/webhook-proxy.js",
+    "worker": "node src/workers/automationWorker.js",
+    "dev:worker": "nodemon --signal SIGTERM src/workers/automationWorker.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "bullmq": "^5.34.10",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ioredis": "^5.4.2",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
